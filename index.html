@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>NODE IT — IT-support, web & drift</title>
+  <meta name="description" content="NODE IT hjælper små virksomheder med IT-support, sikkerhed, web og drift. Hurtig hjælp, klare priser, ingen bullshit." />
+
+  <style>
+    :root{
+      --bg:#070b13;
+      --card:#0b1220;
+      --card2:#0e1830;
+      --text:#e7eefc;
+      --muted:#b6c2de;
+      --line:rgba(255,255,255,.10);
+      --brand:#22c55e;       /* grøn */
+      --brand2:#60a5fa;      /* blå */
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+
+    /* Light theme */
+    [data-theme="light"]{
+      --bg:#f6f8ff;
+      --card:#ffffff;
+      --card2:#f1f5ff;
+      --text:#0b1220;
+      --muted:#44516b;
+      --line:rgba(11,18,32,.10);
+      --shadow: 0 14px 38px rgba(11,18,32,.12);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(34,197,94,.25), transparent 55%),
+        radial-gradient(900px 500px at 100% 10%, rgba(96,165,250,.22), transparent 50%),
+        radial-gradient(900px 500px at 30% 110%, rgba(34,197,94,.15), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius:999px; color:var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="light"] .pill{
+      background:linear-gradient(180deg, rgba(11,18,32,.04), rgba(11,18,32,.02));
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(7,11,19,.55);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    [data-theme="light"] header{background:rgba(246,248,255,.7)}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: conic-gradient(from 180deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 30px rgba(34,197,94,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:2px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    [data-theme="light"] .logo:after{border-color:rgba(11,18,32,.10)}
+    .brand span small{display:block; font-weight:600; color:var(--muted); letter-spacing:0}
+
+    .navlinks{display:flex; gap:18px; align-items:center}
+    .navlinks a{
+      color:var(--muted);
+      padding:10px 10px;
+      border-radius:12px;
+      transition:.15s ease;
+    }
+    .navlinks a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    [data-theme="light"] .navlinks a:hover{background:rgba(11,18,32,.05)}
+
+    .actions{display:flex; align-items:center; gap:10px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      color:var(--text);
+      box-shadow:none;
+      transition:.15s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow: 0 14px 28px rgba(0,0,0,.22)}
+    [data-theme="light"] .btn:hover{box-shadow: 0 12px 26px rgba(11,18,32,.12)}
+    .btn.primary{
+      border:none;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#08121f;
+      font-weight:800;
+    }
+    .btn.icon{padding:11px 12px}
+    .btn svg{width:18px; height:18px}
+
+    .hero{padding:56px 0 22px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.25fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    [data-theme="light"] .card{
+      background:linear-gradient(180deg, rgba(11,18,32,.03), rgba(11,18,32,.01));
+    }
+
+    .hero-left{padding:28px}
+    .kicker{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height:1.06;
+      letter-spacing:-.8px;
+    }
+    .grad{
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .lead{
+      color:var(--muted);
+      font-size: clamp(16px, 1.5vw, 18px);
+      margin: 0 0 18px;
+      max-width: 60ch;
+    }
+    .hero-cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .hero-meta{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:18px;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .hero-meta b{color:var(--text)}
+    .hero-right{padding:22px}
+    .stat-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .stat{
+      padding:16px;
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      min-height:110px;
+    }
+    [data-theme="light"] .stat{background:linear-gradient(180deg, rgba(11,18,32,.04), rgba(11,18,32,.02))}
+    .stat h3{margin:0 0 6px; font-size:14px; color:var(--muted); font-weight:700}
+    .stat .big{font-size:22px; font-weight:900; letter-spacing:-.3px}
+    .stat p{margin:6px 0 0; color:var(--muted); font-size:13px}
+
+    .section{padding:46px 0}
+    .section h2{
+      margin:0 0 10px;
+      font-size: clamp(26px, 2.8vw, 34px);
+      letter-spacing:-.4px;
+    }
+    .section .sub{margin:0 0 18px; color:var(--muted); max-width:70ch}
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .feature{
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      transition:.15s ease;
+    }
+    [data-theme="light"] .feature{background:linear-gradient(180deg, rgba(11,18,32,.04), rgba(11,18,32,.02))}
+    .feature:hover{transform:translateY(-2px)}
+    .ico{
+      width:40px; height:40px; border-radius:14px;
+      background:linear-gradient(135deg, rgba(34,197,94,.25), rgba(96,165,250,.20));
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      margin-bottom:12px;
+    }
+    .feature h3{margin:0 0 6px; font-size:18px}
+    .feature p{margin:0; color:var(--muted)}
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .panel{
+      padding:22px;
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+    }
+    [data-theme="light"] .panel{background:linear-gradient(180deg, rgba(11,18,32,.03), rgba(11,18,32,.01))}
+    .list{margin:12px 0 0; padding:0; list-style:none}
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 0;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+    .list li:first-child{border-top:0}
+    .check{
+      flex:0 0 auto;
+      width:22px; height:22px;
+      border-radius:8px;
+      background:linear-gradient(135deg, rgba(34,197,94,.25), rgba(96,165,250,.20));
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      margin-top:2px;
+    }
+
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      align-items:stretch;
+    }
+    .price{
+      padding:20px;
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      position:relative;
+      overflow:hidden;
+    }
+    [data-theme="light"] .price{background:linear-gradient(180deg, rgba(11,18,32,.03), rgba(11,18,32,.01))}
+    .price.reco{
+      outline: 2px solid rgba(34,197,94,.35);
+      box-shadow: 0 22px 70px rgba(34,197,94,.12);
+    }
+    .badge{
+      position:absolute; top:14px; right:14px;
+      font-size:12px; font-weight:800;
+      padding:8px 10px;
+      border-radius:999px;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#08121f;
+    }
+    .price h3{margin:0 0 6px}
+    .price .muted{color:var(--muted); margin:0 0 10px}
+    .price .amount{font-size:30px; font-weight:950; letter-spacing:-.6px; margin:10px 0 10px}
+    .price .amount small{font-size:12px; font-weight:800; color:var(--muted)}
+    .price .btn{width:100%; margin-top:12px}
+    .fineprint{color:var(--muted); font-size:12px; margin-top:10px}
+
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .form{
+      display:grid;
+      gap:10px;
+      margin-top:6px;
+    }
+    label{font-weight:700; font-size:13px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+      font:inherit;
+    }
+    [data-theme="light"] input, [data-theme="light"] textarea{
+      background:rgba(11,18,32,.03);
+    }
+    textarea{min-height:120px; resize:vertical}
+    input:focus, textarea:focus{
+      border-color: rgba(96,165,250,.55);
+      box-shadow: 0 0 0 4px rgba(96,165,250,.16);
+    }
+
+    footer{
+      padding:34px 0 46px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .tiny{font-size:12px; color:var(--muted)}
+    .sep{opacity:.6}
+
+    /* Mobile */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid3{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .pricing{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="NODE IT">
+          <div class="logo" aria-hidden="true"></div>
+          <span>
+            NODE IT
+            <small>IT-support • web • drift</small>
+          </span>
+        </a>
+
+        <nav class="navlinks" aria-label="Navigation">
+          <a href="#services">Ydelser</a>
+          <a href="#process">Proces</a>
+          <a href="#pricing">Priser</a>
+          <a href="#contact">Kontakt</a>
+        </nav>
+
+        <div class="actions">
+          <button class="btn icon" id="themeBtn" type="button" aria-label="Skift tema">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <a class="btn primary" href="#contact">Få et tilbud</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="card hero-left">
+            <div class="kicker">
+              <span class="pill">⚡ Hurtig hjælp & klare svar</span>
+              <span class="pill">🔒 Sikkerhed & backup</span>
+              <span class="pill">🧩 Små virksomheder & privat</span>
+            </div>
+
+            <h1>
+              NODE IT gør din IT <span class="grad">simpel</span> – og din hverdag mere <span class="grad">rolig</span>.
+            </h1>
+            <p class="lead">
+              Jeg hjælper med alt fra fejlsøgning og opsætning til websites, drift og sikkerhed.
+              Ingen teknisk snak uden forklaring — bare løsninger der virker.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn primary" href="#contact">Kontakt NODE IT</a>
+              <a class="btn" href="#services">Se ydelser</a>
+            </div>
+
+            <div class="hero-meta">
+              <span>✅ <b>Hurtig responstid</b> (typisk samme dag)</span>
+              <span class="sep">•</span>
+              <span>🧾 <b>Faste priser</b> eller timepris</span>
+              <span class="sep">•</span>
+              <span>🛠️ <b>Remote</b> + on-site aftales</span>
+            </div>
+          </div>
+
+          <div class="card hero-right" aria-label="Highlights">
+            <div class="stat-grid">
+              <div class="stat">
+                <h3>Support</h3>
+                <div class="big">PC / Windows</div>
+                <p>Fejl, langsom PC, opsætning, rengøring, optimering.</p>
+              </div>
+              <div class="stat">
+                <h3>Sikkerhed</h3>
+                <div class="big">Backup & hardening</div>
+                <p>2FA, adgangskoder, backup, antivirus, best practice.</p>
+              </div>
+              <div class="stat">
+                <h3>Web</h3>
+                <div class="big">Landing pages</div>
+                <p>Hurtige sider, der ser professionelle ud og konverterer.</p>
+              </div>
+              <div class="stat">
+                <h3>Drift</h3>
+                <div class="big">Små setups</div>
+                <p>Wi-Fi, router, printer, NAS, cloud, email, domæner.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:14px">
+              <div class="pill" style="width:100%; justify-content:space-between">
+                <span>📍 Danmark • Remote-friendly</span>
+                <span style="font-weight:800; color:var(--text)">NODE IT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <h2>Ydelser</h2>
+        <p class="sub">Her er det, NODE IT typisk hjælper med. Du kan også skrive, hvis du har noget “mærkeligt” — jeg finder ud af det.</p>
+
+        <div class="grid3">
+          <div class="feature">
+            <div class="ico" aria-hidden="true">🧰</div>
+            <h3>IT-support</h3>
+            <p>Fejlsøgning, driver-problemer, oprydning, performance, installationer, kontorprogrammer.</p>
+          </div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">🌐</div>
+            <h3>Hjemmeside / landing page</h3>
+            <p>En side der ser skarp ud, loader hurtigt og gør det nemt at kontakte dig.</p>
+          </div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">🔐</div>
+            <h3>Sikkerhed</h3>
+            <p>2FA, password manager, backup-strategi, opdateringsrutiner og baseline-hardening.</p>
+          </div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">📶</div>
+            <h3>Netværk & Wi-Fi</h3>
+            <p>Router, mesh, VLAN (hvis relevant), gæstenet, port forwarding og stabil forbindelse.</p>
+          </div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">☁️</div>
+            <h3>Cloud & email</h3>
+            <p>Domæne, DNS, mailopsætning, spam-filter, migrering og struktur.</p>
+          </div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">🧾</div>
+            <h3>Rådgivning</h3>
+            <p>Hvad giver mest værdi for pengene? Hvad kan du vente med? Du får et konkret forslag.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <h2>Sådan arbejder NODE IT</h2>
+        <p class="sub">En simpel proces, så du ved præcis hvad du får — og hvad det koster.</p>
+
+        <div class="split">
+          <div class="panel">
+            <h3 style="margin:0 0 8px">1) Kort afklaring</h3>
+            <p style="margin:0;color:var(--muted)">Du fortæller problemet (eller målet). Jeg stiller 3–5 hurtige spørgsmål og foreslår næste skridt.</p>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true">✓</span> Hvad er “symptomet”?</li>
+              <li><span class="check" aria-hidden="true">✓</span> Hvad er vigtigst: tid, pris eller kvalitet?</li>
+              <li><span class="check" aria-hidden="true">✓</span> Remote eller on-site?</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 8px">2) Løsning + opsummering</h3>
+            <p style="margin:0;color:var(--muted)">Jeg fikser det, og du får en kort opsummering af hvad der blev gjort — og hvad du bør gøre fremover.</p>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true">✓</span> Konkrete steps (ingen fluff)</li>
+              <li><span class="check" aria-hidden="true">✓</span> Sikkerhed & backup tjek</li>
+              <li><span class="check" aria-hidden="true">✓</span> Mulighed for fast aftale</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <h2>Priser (eksempler)</h2>
+        <p class="sub">Tilpas dem som du vil. Jeg har sat dem op så de virker troværdige for en ny virksomhed: en enkel start, en “mest valgt”, og en fast drift.</p>
+
+        <div class="pricing">
+          <div class="price">
+            <h3>Start</h3>
+            <p class="muted">Til små opgaver</p>
+            <div class="amount">499 kr <small>fra</small></div>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true">✓</span> 30–45 min remote support</li>
+              <li><span class="check" aria-hidden="true">✓</span> Hurtig fejlsøgning</li>
+              <li><span class="check" aria-hidden="true">✓</span> Klar næste-step plan</li>
+            </ul>
+            <a class="btn" href="#contact">Book Start</a>
+            <div class="fineprint">* Justér pris/indhold efter din virkelighed.</div>
+          </div>
+
+          <div class="price reco">
+            <div class="badge">Mest valgt</div>
+            <h3>Pro</h3>
+            <p class="muted">Bedst value</p>
+            <div class="amount">1.499 kr <small>fra</small></div>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true">✓</span> Dybere gennemgang & optimering</li>
+              <li><span class="check" aria-hidden="true">✓</span> Sikkerhed: 2FA + password setup</li>
+              <li><span class="check" aria-hidden="true">✓</span> Backup anbefaling / opsætning</li>
+            </ul>
+            <a class="btn primary" href="#contact">Book Pro</a>
+            <div class="fineprint">* Perfekt til “min PC er blevet mærkelig” eller ny opsætning.</div>
+          </div>
+
+          <div class="price">
+            <h3>Drift</h3>
+            <p class="muted">Fast aftale</p>
+            <div class="amount">999 kr <small>/ måned</small></div>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true">✓</span> Prioriteret support</li>
+              <li><span class="check" aria-hidden="true">✓</span> Opdaterings- & sikkerhedstjek</li>
+              <li><span class="check" aria-hidden="true">✓</span> Backup monitorering (hvis muligt)</li>
+            </ul>
+            <a class="btn" href="#contact">Hør om Drift</a>
+            <div class="fineprint">* Kan også laves som klippekort/timebank.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <h2>Kontakt</h2>
+        <p class="sub">Skriv kort hvad du vil have hjælp til — så svarer jeg med et konkret forslag og et pris-estimat.</p>
+
+        <div class="contact">
+          <div class="panel">
+            <h3 style="margin:0 0 8px">Kontaktinfo</h3>
+            <p style="margin:0;color:var(--muted)">
+              Udfyld formularen eller brug oplysningerne her. (Skift til dine rigtige data.)
+            </p>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true">✓</span> Email: <b>kontakt@nodeit.dk</b></li>
+              <li><span class="check" aria-hidden="true">✓</span> Telefon: <b>+45 12 34 56 78</b></li>
+              <li><span class="check" aria-hidden="true">✓</span> CVR: <b>XXXXXXXX</b></li>
+            </ul>
+            <div style="margin-top:14px" class="pill">
+              Tip: Tilføj en <b>kalenderlink</b> (fx 15-min intro) når du er klar.
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 8px">Skriv en besked</h3>
+            <form class="form" id="contactForm">
+              <div>
+                <label for="name">Navn</label>
+                <input id="name" name="name" placeholder="Dit navn" autocomplete="name" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="din@mail.dk" autocomplete="email" required />
+              </div>
+              <div>
+                <label for="msg">Hvad har du brug for?</label>
+                <textarea id="msg" name="msg" placeholder="Fx: min PC er langsom / jeg vil have en hjemmeside / Wi-Fi driller…" required></textarea>
+              </div>
+
+              <button class="btn primary" type="submit">Send besked</button>
+              <p class="tiny" id="formHint" style="margin:0">
+                * Denne demo-formular sender ikke noget endnu. Jeg kan lave den til at sende via Formspree, Netlify Forms eller en lille backend.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div class="brand">
+            <div class="logo" aria-hidden="true"></div>
+            <span>
+              NODE IT
+              <small>IT der bare virker</small>
+            </span>
+          </div>
+          <div class="tiny">© <span id="year"></span> NODE IT • Bygget hurtigt, pænt og praktisk.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Theme toggle (saved in localStorage)
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const saved = localStorage.getItem("nodeit-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+
+    themeBtn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      if (!current) {
+        // default is dark; first click => light
+        root.setAttribute("data-theme", "light");
+        localStorage.setItem("nodeit-theme", "light");
+        return;
+      }
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("nodeit-theme", next);
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Demo contact form behavior (no sending)
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hint = document.getElementById("formHint");
+      hint.textContent = "Modtaget ✅ (demo). Fortæl mig hvor du vil hoste siden, så sætter jeg en rigtig formular op.";
+      hint.style.opacity = "1";
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href");
+        if (!id || id === "#") return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:"smooth", block:"start"});
+        history.pushState(null, "", id);
+      });
+    });
+  </script>
+</body>
+</html>
